@@ -102,17 +102,22 @@ function Silk() {
   );
 }
 
-function Name({ text, tag, className = "" }: { text: string; tag: string; className?: string }) {
+/* Product title: always exactly two lines (name, then "— tag").
+   Each line stays on one line and the size shrinks with the card's width
+   (container query units), so long names never wrap or spill out of the card. */
+function Name({ text, tag, className = "", max = "3.75rem" }: { text: string; tag: string; className?: string; max?: string }) {
   return (
-    <h3 className={`font-display font-normal leading-[0.92] tracking-[-0.055em] text-[#3f4944] ${className}`}>
-      {text}
-      <br />
-      {/* keep the dash glued to the tag so it never wraps alone */}
-      <span className="whitespace-nowrap">
+    <div className={`[container-type:inline-size] ${className}`}>
+      <h3
+        className="whitespace-nowrap font-display font-normal leading-[0.92] tracking-[-0.055em] text-[#3f4944]"
+        style={{ fontSize: `min(${max}, 9.6cqw)` }}
+      >
+        {text}
+        <br />
         <span className="text-[#3f4944]/45">— </span>
         {tag}
-      </span>
-    </h3>
+      </h3>
+    </div>
   );
 }
 
@@ -150,17 +155,17 @@ function Mockup({ p }: { p: Showcase }) {
   );
 }
 
-function ProductCard({ p, i, fit = false }: { p: Showcase; i: number; fit?: boolean }) {
+function ProductCard({ p, i, fit = false, compact = false }: { p: Showcase; i: number; fit?: boolean; compact?: boolean }) {
   return (
-    <div className="flex h-full flex-col rounded-none bg-white p-6 text-ink shadow-[0_30px_80px_-30px_rgba(13,15,14,0.6)] xl:p-8">
+    <div className={`flex h-full flex-col rounded-none bg-white text-ink ${compact ? "p-5" : "p-6"} shadow-[0_30px_80px_-30px_rgba(13,15,14,0.6)] xl:p-8`}>
       <div className="flex items-start justify-between gap-6">
-        <p className="max-w-[340px] text-[13px] leading-[1.6] text-ink/65">{p.body}</p>
+        <p className={`max-w-[340px] text-[13px] leading-[1.6] text-ink/65 ${compact ? "line-clamp-3" : ""}`}>{p.body}</p>
         <span className="text-[18px] leading-none text-flare">↗</span>
       </div>
 
       {/* the product itself, in the card's open middle */}
-      {fit ? (
-        <div className="my-5 min-h-0 flex-1">
+      {fit || compact ? (
+        <div className={compact ? "my-4 h-[190px]" : "my-5 min-h-0 flex-1"}>
           <FitBox width={620}>
             <Mockup p={p} />
           </FitBox>
@@ -175,9 +180,9 @@ function ProductCard({ p, i, fit = false }: { p: Showcase; i: number; fit?: bool
         <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#3f4944]/55">
           {String(i + 1).padStart(2, "0")} <span className="mx-1.5 text-ink/20">/</span> {p.code}
         </p>
-        <Name text={p.name} tag={p.tag} className="mt-3 text-[clamp(2.2rem,3.4vw,3.75rem)]" />
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-ink/[0.08] pt-4">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-ink/60">
+        <Name text={p.name} tag={p.tag} className={compact ? "mt-2" : "mt-3"} max={compact ? "1.9rem" : "3.75rem"} />
+        <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-ink/[0.08] pt-4 ${compact ? "mt-4" : "mt-5"}`}>
+          <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-ink/60 ${compact ? "hidden" : ""}`}>
             {p.points.map((pt) => (
               <li key={pt} className="flex items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-flare" />
@@ -206,6 +211,7 @@ export default function Products() {
   const introRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [slide, setSlide] = useState(0);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -265,8 +271,8 @@ export default function Products() {
       <div className="relative overflow-clip rounded-none bg-[#fbfaf8] text-ink">
         {/* ---------- Header ---------- */}
         <div className="mx-auto max-w-[1240px] px-5 pb-10 pt-16 md:px-10 md:pb-14 md:pt-24">
-          <Reveal className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <div>
+          <Reveal className="grid gap-8 text-center md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:text-left">
+            <div className="flex flex-col items-center md:block">
               <Eyebrow index="03" light>
                 The Products
               </Eyebrow>
@@ -275,7 +281,7 @@ export default function Products() {
                 parts={[["Every tool"], ["\n"], ["you need.", "text-ink/35"]]}
               />
             </div>
-            <div className="flex flex-col items-start gap-5 md:items-end md:text-right">
+            <div className="flex flex-col items-center gap-5 md:items-end md:text-right">
               <p className="max-w-[340px] text-[14px] leading-relaxed text-ink/55">
                 WinGrid, Adya and the LMS suite share one login and one data layer. Start with what you need and switch the rest on when you grow.
               </p>
@@ -336,17 +342,31 @@ export default function Products() {
         </div>
 
         {/* ---------- Stacked list (phones, tablets, reduced motion) ---------- */}
-        <div className="flex flex-col gap-3 px-3 pb-3 md:hidden md:motion-reduce:flex">
-          {showcase.map((p, i) => (
-            <Reveal key={p.id}>
-              <div className="relative overflow-hidden rounded-none p-3">
-                <Silk />
-                <div className="relative flex flex-col gap-3">
-                  <ProductCard p={p} i={i} />
+        {/* Phones (and reduced motion): one swipeable row instead of a tall stack */}
+        <div className="px-3 pb-3 md:hidden md:motion-reduce:block">
+          <div className="relative overflow-hidden">
+            <Silk />
+            <div
+              className="relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-3 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                const w = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 1;
+                setSlide(Math.min(N - 1, Math.round(el.scrollLeft / (w + 12))));
+              }}
+            >
+              {showcase.map((p, i) => (
+                <div key={p.id} className="w-[86%] max-w-[420px] shrink-0 snap-center">
+                  <ProductCard p={p} i={i} compact />
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              ))}
+            </div>
+          </div>
+          {/* position dots */}
+          <div className="mt-4 flex items-center justify-center gap-1.5" aria-hidden>
+            {showcase.map((p, i) => (
+              <span key={p.id} className={`h-1.5 transition-all duration-300 ${i === slide ? "w-6 bg-ink" : "w-1.5 bg-ink/20"}`} />
+            ))}
+          </div>
         </div>
 
         <div className="h-10 lg:h-16" />

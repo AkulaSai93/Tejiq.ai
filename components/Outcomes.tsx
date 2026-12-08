@@ -97,7 +97,7 @@ export default function Outcomes() {
 
   return (
     <section ref={sectionRef} id="outcomes" className="relative bg-ink text-white md:h-[220vh]">
-      <div className="flex flex-col justify-center gap-[clamp(1.5rem,4vh,2.75rem)] overflow-hidden px-5 py-16 md:sticky md:top-0 md:h-screen md:px-10 md:py-0 md:pt-[60px]">
+      <div className="flex flex-col justify-center gap-[clamp(1.5rem,4vh,2.75rem)] overflow-hidden px-5 pb-16 pt-6 md:sticky md:top-0 md:h-screen md:px-10 md:py-0 md:pt-[60px]">
         {/* Header */}
         <header className="mx-auto flex max-w-[980px] flex-col items-center text-center">
           <Eyebrow index="06">The Outcomes</Eyebrow>

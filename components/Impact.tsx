@@ -58,7 +58,7 @@ function CountUp({ to, decimals, suffix }: { to: number; decimals: number; suffi
 
 export default function Impact() {
   return (
-    <section id="impact" className="relative bg-ink px-5 pb-16 pt-10 text-white md:px-10 md:pb-24 md:pt-14">
+    <section id="impact" className="relative bg-ink px-5 pb-8 pt-10 text-white md:px-10 md:pb-24 md:pt-14">
       <div className="mx-auto max-w-[1200px]">
         <Reveal className="flex flex-col items-center text-center">
           <Eyebrow index="05">Our Impact</Eyebrow>
