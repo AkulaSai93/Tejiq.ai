@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-wordmark: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #111312;
+  --color-ink-2: #1c1e1d;
+  --color-line: rgb(197 220 209 / 0.1);
+  --color-ember: #46f5a4;
+  --color-ember-soft: #c5f5dd;
+  --color-flare: #068157;
+}
+
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: #0c0e0d;
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.animate-rise {
+  animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+.animate-fade {
+  animation: fade 1.6s ease both;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+.animate-wave {
+  animation: wave 1.1s ease-in-out infinite;
+  transform-origin: center;
+}
+.animate-ping-soft {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Film grain overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes rotate-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-rotate-slow { animation: rotate-slow 14s linear infinite; }
+
+/* ---------- Benefit loops ---------- */
+@keyframes bar-grow {
+  0% { transform: scaleY(0.08); }
+  25%, 80% { transform: scaleY(1); }
+  100% { transform: scaleY(0.08); }
+}
+@keyframes line-draw {
+  0% { stroke-dashoffset: 1; }
+  55%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes pop-in {
+  0%, 50% { opacity: 0; transform: translateY(6px); }
+  60%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes ticker {
+  0%, 28% { transform: translateY(0); }
+  33%, 61% { transform: translateY(-25%); }
+  66%, 94% { transform: translateY(-50%); }
+  100% { transform: translateY(-75%); }
+}
+@keyframes tile-cycle {
+  0%, 18%, 100% { border-color: rgba(255,255,255,0.1); background-color: rgba(255,255,255,0); color: rgba(255,255,255,0.75); }
+  4%, 14% { border-color: #56f6ab; background-color: rgba(86,246,171,0.18); color: #fff; }
+}
+@keyframes bar-grow-x {
+  0% { transform: scaleX(0.05); }
+  30%, 80% { transform: scaleX(1); }
+  100% { transform: scaleX(0.05); }
+}
+@keyframes tile-mono {
+  0%, 18%, 100% { border-color: rgba(255,255,255,0.1); background-color: transparent; color: rgba(255,255,255,0.55); }
+  4%, 14% { border-color: #63f7b2; background-color: rgba(99,247,178,0.18); color: #fff; }
+}
+@keyframes publish {
+  0%, 70%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99,247,178,0); }
+  76% { transform: scale(0.92); }
+  84% { transform: scale(1); box-shadow: 0 0 0 6px rgba(99,247,178,0.25); }
+}
+@keyframes block-in {
+  0%, 10% { opacity: 0.2; transform: translateY(4px); }
+  25%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0.2; }
+}
+.animate-bar-grow-x { animation: bar-grow-x 4s cubic-bezier(0.3,0.7,0.2,1) infinite; transform-origin: left; }
+.animate-tile-mono { animation: tile-mono 5s ease-in-out infinite; }
+.animate-publish { animation: publish 3.6s ease-in-out infinite; }
+.animate-block-in { animation: block-in 3.6s ease-in-out infinite; }
+.animate-bar-grow { animation: bar-grow 3.6s cubic-bezier(0.3,0.7,0.2,1) infinite; transform-origin: bottom; }
+.animate-line-draw { stroke-dasharray: 1; animation: line-draw 4.5s ease-in-out infinite; }
+.animate-pop-in { animation: pop-in 4.5s ease-in-out infinite; }
+.animate-ticker { animation: ticker 7.5s cubic-bezier(0.7,0,0.2,1) infinite; }
+.animate-tile-cycle { animation: tile-cycle 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rotate-slow,
+  .animate-bar-grow,
+  .animate-bar-grow-x,
+  .animate-tile-mono,
+  .animate-publish,
+  .animate-block-in,
+  .animate-line-draw,
+  .animate-pop-in,
+  .animate-ticker,
+  .animate-tile-cycle,
+  .animate-rise,
+  .animate-fade,
+  .animate-float,
+  .animate-marquee,
+  .animate-wave,
+  .animate-ping-soft {
+    animation: none !important;
+  }
+}
+
+/* Outcome cards: the gradient edge sweeps round on hover (animatable custom property) */
+@property --sheen {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 124;
+}
+.sheen-card {
+  --sheen: 124;
+  background-image: linear-gradient(
+    calc(var(--sheen) * 1deg),
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.4) 23.5%,
+    rgba(255, 255, 255, 0) 36%,
+    rgba(170,251,213, 0.85) 53%,
+    rgba(255, 255, 255, 0.1) 78%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  transition:
+    --sheen 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sheen-card:hover {
+  --sheen: 172;
+  translate: 0 -0.5rem;
+}
+
+/* CTA light rays: slow sway and shimmer */
+@keyframes rays-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-2.5deg); }
+  50% { transform: translateX(-50%) rotate(2.5deg); }
+}
+@keyframes rays-shimmer {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+.animate-rays-sway { animation: rays-sway 14s ease-in-out infinite; transform-origin: 50% 0%; }
+.animate-rays-shimmer { animation: rays-shimmer 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rays-sway,
+  .animate-rays-shimmer { animation: none !important; }
+}
+
+/* ---------- Motion layer ---------- */
+/* Split words start hidden so there is no flash before GSAP runs */
+[data-split] .split-in { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-split] .split-in { opacity: 1 !important; transform: none !important; }
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- 3D cubes (scroll marquee) ---------- */
+@keyframes cube-spin {
+  from { transform: rotateX(-24deg) rotateY(0deg); }
+  to { transform: rotateX(-24deg) rotateY(360deg); }
+}
+.cube {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  animation: cube-spin var(--spin, 14s) linear infinite;
+}
+.cube > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 12%;
+  border: 1px solid rgba(193,252,224, 0.35);
+  background: linear-gradient(140deg, #90f9c8 0%, #56f6ab 38%, #227b51 100%);
+  box-shadow: inset 0 0 calc(var(--s) * 0.25) rgba(255, 255, 255, 0.18);
+}
+.cube > i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.cube > i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); filter: brightness(0.55); }
+.cube > i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(0.8); }
+.cube > i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(0.7); }
+.cube > i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(1.25); }
+.cube > i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(0.4); }
+@media (prefers-reduced-motion: reduce) {
+  .cube { animation: none; transform: rotateX(-24deg) rotateY(35deg); }
+}
+
+/* Products: flowing "silk" blobs behind the showcase cards */
+@keyframes silk-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate3d(6%, 8%, 0) scale(1.12) rotate(8deg); }
+  66% { transform: translate3d(-5%, 3%, 0) scale(0.94) rotate(-6deg); }
+}
+.silk-blob { animation: silk-drift 18s ease-in-out infinite; }
+.silk-b { animation-duration: 22s; animation-delay: -6s; }
+.silk-c { animation-duration: 26s; animation-delay: -12s; animation-direction: reverse; }
+.silk-d { animation-duration: 20s; animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) {
+  .silk-blob { animation: none; }
+}

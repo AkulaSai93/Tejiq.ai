@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="13.9286" viewBox="0 0 15 13.9286" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Folded T with open book" clip-path="url(#clip0_0_4)">
+<path id="Folded stem" d="M0.375 1.92857H4.5C4.66667 1.92857 4.8125 1.99107 4.9375 2.11607L8.75 5.92857H0.375C0.125 5.92857 0 5.80357 0 5.55357V2.30357C0 2.05357 0.125 1.92857 0.375 1.92857ZM8.75 5.92857V13.5536C8.75 13.8036 8.625 13.9286 8.375 13.9286H5.125C4.875 13.9286 4.75 13.8036 4.75 13.5536V10.1786C4.75 10.0119 4.8125 9.86607 4.9375 9.74107L8.75 5.92857Z" fill="#F8FFFC"/>
+<path id="Open book" d="M8.125 0.0606262V4.18723C9.27083 3.99073 10.3212 4.28548 11.276 4.875V0.748394C10.3212 0.158879 9.27083 -0.135879 8.125 0.0606262ZM11.849 0.748394V4.875C12.8038 4.28548 13.8542 3.99073 15 4.18723V0.0606262C13.8542 -0.135879 12.8038 0.158879 11.849 0.748394Z" fill-rule="evenodd" clip-rule="evenodd" fill="#46F5A4"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="15" height="13.9286" fill="white"/>
+</clipPath>
+</defs>
+</svg>
